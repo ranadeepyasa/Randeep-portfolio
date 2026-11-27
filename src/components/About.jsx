@@ -1,0 +1,92 @@
+import React from 'react';
+import { Download, Mail, ExternalLink, Sparkles } from 'lucide-react';
+import { Github, Linkedin } from './Icons';
+import { personalInfo } from '../data/portfolioData';
+
+export default function About() {
+  return (
+    <section id="about" className="relative py-28 z-10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        {/* Section Tag */}
+        <div className="flex items-center gap-3 mb-8">
+          <span className="font-mono text-xs font-bold text-slate-400">01</span>
+          <span className="w-8 h-px bg-slate-300"></span>
+          <span className="text-xs font-bold uppercase tracking-widest text-slate-600">ABOUT ME</span>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+          {/* Left Column: Bio & Links */}
+          <div className="lg:col-span-5 space-y-6">
+            <h2 className="text-4xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight">
+              Hi, I'm <span className="font-serif italic font-normal text-slate-700">{personalInfo.shortName}.</span>
+            </h2>
+
+            <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-normal">
+              Motivated <strong className="text-slate-900 font-semibold">AI & Machine Learning Engineer</strong> and <strong className="text-slate-900 font-semibold">Full Stack Developer</strong> studying at Woxsen University. Experienced in Python, supervised and unsupervised machine learning algorithms, data analysis, and modern interactive frontend architecture.
+            </p>
+
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              I work across the full engineering spectrum: from data preprocessing, feature engineering, and model training in Python, to architecting clean, responsive user interfaces and building scalable APIs. Driven by curiosity and a commitment to clean code.
+            </p>
+
+            {/* Quick Action Buttons */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href={personalInfo.resumeUrl}
+                download="Ranadeep_Reddy_Yasa_Resume.pdf"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0F172A] text-white rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-slate-800 transition-all shadow-sm active:scale-95"
+              >
+                <Download size={14} />
+                <span>Download CV</span>
+              </a>
+
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-300 text-slate-800 rounded-full text-xs font-semibold hover:bg-slate-50 transition-all shadow-2xs"
+              >
+                <Github size={14} />
+                <span>GitHub ↗</span>
+              </a>
+
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-300 text-slate-800 rounded-full text-xs font-semibold hover:bg-slate-50 transition-all shadow-2xs"
+              >
+                <Linkedin size={14} />
+                <span>LinkedIn ↗</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Center Column: Dedicated space for 3D Character centered on scroll */}
+          <div className="hidden lg:block lg:col-span-2 h-[500px] pointer-events-none" aria-hidden="true" />
+
+          {/* Right Column: Quick Facts & Quote */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="bg-white/80 backdrop-blur-xs p-6 rounded-3xl border border-slate-200/80 shadow-xs space-y-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">
+                QUICK FACTS
+              </p>
+              <div className="grid grid-cols-2 gap-3.5">
+                {personalInfo.quickFacts.map((fact, idx) => (
+                  <div key={idx} className="p-3 bg-slate-50/80 rounded-2xl border border-slate-200/60">
+                    <span className="block text-[10px] text-slate-400 uppercase font-semibold tracking-wider">{fact.label}</span>
+                    <span className="block text-xs sm:text-sm font-bold text-slate-800 mt-0.5">{fact.value}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <blockquote className="font-serif italic text-base sm:text-lg text-slate-700 leading-relaxed border-l-2 border-slate-400 pl-4 bg-white/40 p-4 rounded-r-2xl">
+              "{personalInfo.quote}"
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
