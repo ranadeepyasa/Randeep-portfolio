@@ -115,27 +115,12 @@ export default function Skills() {
               return (
               <div
                 key={sIdx}
-                className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 group flex items-start gap-4"
+                className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 group flex items-center gap-3.5"
               >
                 <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center group-hover:bg-[#0F172A] group-hover:text-white transition-colors shrink-0">
                   <SkillIcon size={18} />
                 </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h4 className="font-bold text-slate-900 text-sm">{skill.name}</h4>
-                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold shrink-0">
-                      {skill.level}
-                    </span>
-                  </div>
-                  <div className="w-full bg-slate-100 h-1.5 rounded-full mt-3 overflow-hidden">
-                    <div
-                      className="bg-[#0F172A] h-full rounded-full transition-all duration-500"
-                      style={{
-                        width: skill.level === 'Advanced' ? '88%' : '72%'
-                      }}
-                    />
-                  </div>
-                </div>
+                <h4 className="font-bold text-slate-900 text-sm leading-snug">{skill.name}</h4>
               </div>
               );
             })}
