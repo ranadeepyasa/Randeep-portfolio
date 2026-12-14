@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, ArrowUpRight, FolderGit2, CheckCircle2, Sparkles } from 'lucide-react';
-import { Github } from './Icons';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
 
 export default function Projects() {
@@ -82,7 +81,7 @@ export default function Projects() {
               <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-3">
                 Stack & Technologies
               </h4>
-              <div className="flex flex-wrap gap-2 mb-6">
+              <div className="flex flex-wrap gap-2">
                 {selectedProject.technologies.map((tech, tIdx) => (
                   <span
                     key={tIdx}
@@ -91,18 +90,6 @@ export default function Projects() {
                     {tech}
                   </span>
                 ))}
-              </div>
-
-              <div className="flex items-center gap-3">
-                <a
-                  href={selectedProject.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0F172A] hover:bg-slate-800 text-white rounded-xl text-xs font-semibold uppercase tracking-wider transition-all shadow-xs"
-                >
-                  <Github size={14} />
-                  <span>View Repository</span>
-                </a>
               </div>
             </div>
           </div>
