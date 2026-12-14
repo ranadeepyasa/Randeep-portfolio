@@ -1,6 +1,5 @@
 import React from 'react';
-import { ArrowUp, Heart, Mail } from 'lucide-react';
-import { Github, Linkedin } from './Icons';
+import { ArrowUp } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Footer() {
@@ -21,10 +20,6 @@ export default function Footer() {
             <p className="text-sm font-bold text-slate-900">{personalInfo.name}</p>
             <p className="text-xs text-slate-500 font-mono">Pre-Final Year B.Tech AI &amp; ML · Woxsen University</p>
           </div>
-        </div>
-
-        <div className="text-xs text-slate-500 text-center">
-          Crafted with React, Three.js & WebGL Audio Visemes · © {new Date().getFullYear()} All rights reserved.
         </div>
 
         <button
