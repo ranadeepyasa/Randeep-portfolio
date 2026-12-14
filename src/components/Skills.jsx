@@ -60,8 +60,8 @@ export default function Skills() {
   const [activeCategory, setActiveCategory] = useState(0);
 
   return (
-    <section id="skills" className="relative py-28 z-10 bg-white/50 backdrop-blur-xs border-y border-slate-200/60">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+    <section id="skills" className="portfolio-section relative py-20 lg:py-24 z-10 bg-white/60 backdrop-blur-sm border-y border-slate-200/60">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">
           <span className="font-mono text-xs font-bold text-slate-400">02</span>
@@ -69,26 +69,29 @@ export default function Skills() {
           <span className="text-xs font-bold uppercase tracking-widest text-slate-600">CAPABILITIES</span>
         </div>
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="space-y-6 mb-10">
           <div>
             <h2 className="text-4xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight">
               Technical <span className="font-serif italic font-normal text-slate-700">Skills.</span>
             </h2>
-            <p className="text-slate-600 mt-2 max-w-xl">
+            <p className="text-slate-600 mt-2 max-w-2xl">
               Organized directly from academic training, machine learning coursework, and hands-on production web engineering.
             </p>
           </div>
 
           {/* Category Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5 md:justify-end">
+          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Skill categories">
             {skillsData.map((cat, idx) => (
               <button
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === idx}
                 key={idx}
                 onClick={() => setActiveCategory(idx)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                   activeCategory === idx
                     ? 'bg-[#0F172A] text-white shadow-sm'
-                    : 'bg-white text-slate-600 hover:text-black hover:bg-slate-100 border border-slate-200/80'
+                    : 'bg-white text-slate-700 hover:text-black hover:bg-slate-100 border border-slate-200/90'
                 }`}
               >
                 {cat.category}
@@ -115,7 +118,7 @@ export default function Skills() {
               return (
               <div
                 key={sIdx}
-                className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 group flex items-center gap-3.5"
+                className="interactive-card bg-white rounded-2xl p-4 sm:p-5 shadow-sm group flex items-center gap-3.5"
               >
                 <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center group-hover:bg-[#0F172A] group-hover:text-white transition-colors shrink-0">
                   <SkillIcon size={18} />

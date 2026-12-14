@@ -8,8 +8,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative py-12 border-t border-slate-200/80 bg-[#FAF7F2] z-10">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+    <footer className="relative py-10 border-t border-slate-200/80 bg-[#FAF7F2] z-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 footer-bar-flex">
         <div className="flex items-center gap-3">
           <img
             src="/ranadeep_avatar.jpg"
@@ -24,7 +24,7 @@ export default function Footer() {
 
         <button
           onClick={scrollToTop}
-          className="p-2.5 rounded-full bg-white border border-slate-300 text-slate-700 hover:text-black hover:bg-slate-50 transition-all shadow-2xs group"
+          className="p-2.5 rounded-full bg-white border border-slate-300 text-slate-700 hover:text-black hover:bg-slate-50 transition-all shadow-sm group"
           title="Back to Top"
         >
           <ArrowUp size={16} className="group-hover:-translate-y-0.5 transition-transform" />

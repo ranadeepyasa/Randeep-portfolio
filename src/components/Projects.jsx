@@ -6,8 +6,8 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(projectsData[0]);
 
   return (
-    <section id="projects" className="relative py-28 z-10">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+    <section id="projects" className="portfolio-section relative py-20 lg:py-24 z-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* Section Tag */}
         <div className="flex items-center gap-3 mb-4">
           <span className="font-mono text-xs font-bold text-slate-400">03</span>
@@ -35,10 +35,10 @@ export default function Projects() {
           </a>
         </div>
 
-        {/* Featured Interactive Project Spotlight & Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Featured Interactive Project Spotlight & Cards Grid (CSS Grid + @media in style.css) */}
+        <div className="projects-showcase-grid">
           {/* Spotlight Active Project Detail Card */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-xl relative overflow-hidden transition-all duration-300">
+          <div className="interactive-card bg-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl relative overflow-hidden">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
               <div className="flex items-center gap-3">
                 <span className="w-8 h-8 rounded-lg bg-[#0F172A] text-white flex items-center justify-center font-mono font-bold text-xs">
@@ -94,24 +94,26 @@ export default function Projects() {
             </div>
           </div>
 
-          {/* Project Selector List (Sidebar on desktop) */}
-          <div className="lg:col-span-5 space-y-3">
+          {/* Project Selector List (Sidebar on desktop/laptop, vertical stack on mobile/tablet) */}
+          <div className="space-y-3">
             <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">
               Select Project to Inspect
             </p>
             {projectsData.map((project) => {
               const isSelected = selectedProject.id === project.id;
               return (
-                <div
+                <button
+                  type="button"
                   key={project.id}
                   onClick={() => setSelectedProject(project)}
-                  className={`p-5 rounded-2xl border transition-all duration-200 cursor-pointer ${
+                  aria-pressed={isSelected}
+                  className={`project-selector-card p-5 rounded-2xl border ${
                     isSelected
                       ? 'bg-white border-[#0F172A] shadow-md -translate-y-0.5'
-                      : 'bg-white/70 hover:bg-white border-slate-200/80 hover:border-slate-300 shadow-2xs'
+                      : 'bg-white/85 hover:bg-white border-slate-200/80 hover:border-slate-300 shadow-sm'
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
                     <span className="font-mono text-xs font-bold text-slate-400">
                       0{project.id}
                     </span>
@@ -125,7 +127,7 @@ export default function Projects() {
                   <p className="text-xs text-slate-500 line-clamp-2 mt-1">
                     {project.summary}
                   </p>
-                </div>
+                </button>
               );
             })}
           </div>

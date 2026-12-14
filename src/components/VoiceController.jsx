@@ -35,14 +35,16 @@ export default function VoiceController({ compact = false }) {
 
   if (compact) {
     return (
-      <div className="flex items-center gap-2 bg-[#0F172A] text-white px-3 py-1.5 rounded-full shadow-lg border border-slate-700/50 backdrop-blur-md">
+      <div className="flex items-center gap-1.5 sm:gap-2 bg-[#0F172A] text-white px-2.5 sm:px-3 py-1.5 rounded-full shadow-lg border border-slate-700/50 backdrop-blur-md shrink-0 whitespace-nowrap">
         <button
+          type="button"
           onClick={handleToggle}
-          className="flex items-center gap-1.5 text-xs font-semibold hover:text-amber-300 transition-colors"
+          className="flex items-center gap-1.5 text-xs font-semibold hover:text-amber-300 transition-colors whitespace-nowrap"
           title={audioState.isPlaying ? "Pause voice intro" : "Play voice intro"}
         >
-          {audioState.isPlaying ? <Pause size={14} className="fill-current" /> : <Play size={14} className="fill-current" />}
-          <span>{audioState.isPlaying ? "Pause Intro" : "AI Voice Intro"}</span>
+          {audioState.isPlaying ? <Pause size={14} className="fill-current shrink-0" /> : <Play size={14} className="fill-current shrink-0" />}
+          <span className="xl:hidden">{audioState.isPlaying ? "Pause" : "Voice"}</span>
+          <span className="hidden xl:inline">{audioState.isPlaying ? "Pause Intro" : "AI Voice Intro"}</span>
         </button>
 
         {audioState.isPlaying && (
@@ -54,9 +56,11 @@ export default function VoiceController({ compact = false }) {
         )}
 
         <button
+          type="button"
           onClick={handleMute}
-          className="text-slate-400 hover:text-white p-1 rounded-full transition-colors"
+          className="text-slate-400 hover:text-white p-1 rounded-full transition-colors shrink-0"
           title={audioState.isMuted ? "Unmute" : "Mute"}
+          aria-label={audioState.isMuted ? "Unmute audio" : "Mute audio"}
         >
           {audioState.isMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
         </button>

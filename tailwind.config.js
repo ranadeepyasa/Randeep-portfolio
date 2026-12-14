@@ -26,6 +26,7 @@ export default {
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
         serif: ['Instrument Serif', 'Georgia', 'serif'],
+        mono: ['Space Grotesk', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       }
     },
   },

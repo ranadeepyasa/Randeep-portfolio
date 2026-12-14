@@ -62,11 +62,16 @@ export default function ThreeScene({ isCinematic = false, onIntroComplete }) {
     const charObj = createCharacter('/ranadeep_character_cutout.png');
     scene.add(charObj.group);
 
-    // Initial placement in portfolio layout (placed comfortably to the right side over the "P" letter area)
+    // Initial placement in portfolio layout
     const startRightX = 1.95;
-    charObj.group.position.set(isMobileInitial ? 0 : startRightX, isMobileInitial ? -1.5 : -1.35, isMobileInitial ? -0.6 : 0.15);
-    charObj.group.rotation.y = isMobileInitial ? 0 : -0.22;
-    charObj.group.scale.set(1.25, 1.25, 1.25);
+    const isTabletInitial = width >= 768 && width < 1024;
+    const initialX = isTabletInitial ? 0.92 : isMobileInitial ? 0 : startRightX;
+    const initialY = isTabletInitial ? -1.25 : isMobileInitial ? -0.45 : -1.35;
+    const initialZ = isTabletInitial ? 0.0 : isMobileInitial ? 0.0 : 0.15;
+    const initialScale = isTabletInitial ? 0.98 : isMobileInitial ? 0.92 : 1.25;
+    charObj.group.position.set(initialX, initialY, initialZ);
+    charObj.group.rotation.y = isMobileInitial && !isTabletInitial ? 0 : -0.22;
+    charObj.group.scale.set(initialScale, initialScale, initialScale);
 
     // 6. MOUSE TRACKING
     const mouse = { x: 0, y: 0 };
@@ -117,41 +122,62 @@ export default function ThreeScene({ isCinematic = false, onIntroComplete }) {
       charObj.update(delta, time, mouse, lipSyncLevel, isSpeaking, audioManager.currentTime);
 
       // Target positions depending on viewport
-      const isMobile = window.innerWidth < 1024;
+      const vw = window.innerWidth;
+      const isTablet = vw >= 768 && vw < 1024;
+      const isPhone = vw < 768;
       let targetCharX = 0;
       let targetCharY = -1.2;
       let targetCharZ = 0.2;
       let targetRotY = 0;
+      let targetScale = 1.25;
       let targetCamY = 0.2;
       let targetCamZ = 3.8;
 
       if (!isCinematicRef.current) {
-        if (isMobile) {
+        if (isPhone) {
+          // Framed cleanly in the top hero portrait stage on mobile; smoothly exits upward on scroll
           targetCharX = 0;
-          targetCharY = -1.5;
-          targetCharZ = -0.6;
+          targetCharZ = 0.0;
           targetRotY = 0;
+          targetScale = 0.92;
           targetCamY = 0.4;
           targetCamZ = 4.4;
+          const mobileExitStart = window.innerHeight * 0.08;
+          if (currentScrollY > mobileExitStart) {
+            const scrollPast = currentScrollY - mobileExitStart;
+            targetCharY = -0.45 + (scrollPast / (window.innerHeight * 0.42)) * 4.2;
+          } else {
+            targetCharY = -0.45;
+          }
+        } else if (isTablet) {
+          // Side-by-side right column in Tablet Hero; glides upward out of view as user scrolls into About/Skills
+          targetCharX = 0.92;
+          targetCharZ = 0.0;
+          targetRotY = -0.16;
+          targetScale = 0.98;
+          targetCamY = 0.4;
+          targetCamZ = 4.4;
+          const tabletExitStart = window.innerHeight * 0.15;
+          if (currentScrollY > tabletExitStart) {
+            const scrollPast = currentScrollY - tabletExitStart;
+            targetCharY = -1.25 + (scrollPast / (window.innerHeight * 0.5)) * 4.5;
+          } else {
+            targetCharY = -1.25;
+          }
         } else {
-          // Dynamic Scroll Transition:
+          // Desktop & Laptop scroll choreography:
           // Top of page (scrollY = 0): Character sits on the far RIGHT over "P" (x = 1.95)
           // As user scrolls toward About: Character glides seamlessly into the EXACT MIDDLE (x = 0.0)
           const scrollTransitionDistance = window.innerHeight * 0.85;
           const rawScrollT = Math.min(1.0, Math.max(0.0, currentScrollY / scrollTransitionDistance));
-          // Cubic smoothstep easing
           const centerT = rawScrollT * rawScrollT * (3 - 2 * rawScrollT);
 
           const startRightX = 1.95;
           const centerTargetX = 0.0;
           targetCharX = startRightX * (1.0 - centerT) + centerTargetX * centerT;
-
-          // Rotation: starts facing slightly toward content (-0.18), then faces straight forward (0.0) when centered
           targetRotY = -0.18 * (1.0 - centerT);
+          targetScale = 1.25;
 
-          // Vertical placement:
-          // In Hero/About transition: stable at -1.35 to -1.25
-          // When scrolling PAST About (into Skills & Projects): character naturally scrolls UP and exits smoothly!
           const aboutSectionEnd = window.innerHeight * 0.95;
           if (currentScrollY > aboutSectionEnd) {
             const scrollPast = currentScrollY - aboutSectionEnd;
@@ -169,7 +195,9 @@ export default function ThreeScene({ isCinematic = false, onIntroComplete }) {
         targetRotY = mouse.x * 0.10;
       }
 
-      // Responsive, crisp positioning (lockstep with scroll)
+      // Smooth responsive scaling & positioning
+      const nextScale = THREE.MathUtils.damp(charObj.group.scale.x, targetScale, 12.0, delta);
+      charObj.group.scale.set(nextScale, nextScale, nextScale);
       charObj.group.position.x = THREE.MathUtils.damp(charObj.group.position.x, targetCharX, 16.0, delta);
       charObj.group.position.y = THREE.MathUtils.damp(charObj.group.position.y, targetCharY, 16.0, delta);
       charObj.group.position.z = THREE.MathUtils.damp(charObj.group.position.z, targetCharZ, 16.0, delta);

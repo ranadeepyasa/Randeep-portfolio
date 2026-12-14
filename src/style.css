@@ -1,0 +1,183 @@
+/* ==========================================================================
+   Ranadeep Reddy Yasa — Portfolio Custom Stylesheet (style.css)
+   Week 2 ("Style It with CSS") — Complementing Tailwind CSS without conflict
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette */
+  --portfolio-bg: #FAF7F2;
+  --portfolio-surface: #FFFFFF;
+  --portfolio-surface-soft: #F5F0E8;
+  --portfolio-navy: #0F172A;
+  --portfolio-navy-hover: #1E293B;
+  --portfolio-slate: #334155;
+  --portfolio-muted: #64748B;
+  --portfolio-border: #E2E8F0;
+  --portfolio-accent-amber: #F59E0B;
+  --portfolio-accent-emerald: #10B981;
+
+  /* Google Font Stacks */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-display-mono: 'Space Grotesk', ui-monospace, SFMono-Regular, monospace;
+
+  /* Transitions & Radii */
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Global Typography & Keyboard Accessibility Focus States
+   -------------------------------------------------------------------------- */
+.font-grotesk {
+  font-family: var(--font-display-mono);
+}
+
+a,
+button,
+input,
+textarea,
+[role="button"] {
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-smooth),
+    transform var(--transition-fast);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--portfolio-navy);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Navigation Header & Scrolled Opaque Backdrop
+   -------------------------------------------------------------------------- */
+.site-header {
+  background-color: transparent;
+}
+
+.site-header--scrolled {
+  background-color: rgba(250, 247, 242, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(203, 213, 225, 0.75);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+/* --------------------------------------------------------------------------
+   Interactive Cards & Hover Elevations
+   -------------------------------------------------------------------------- */
+.interactive-card {
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  transition:
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.interactive-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.10);
+  border-color: rgba(148, 163, 184, 0.75);
+}
+
+.project-selector-card {
+  width: 100%;
+  text-align: left;
+  transition:
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.project-selector-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   CSS Grid & Flexbox Layout Containers with Conventional Media Queries
+   -------------------------------------------------------------------------- */
+
+/* Projects Showcase Layout: stacked vertically on mobile/tablet, side-by-side on laptop/desktop */
+.projects-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Footer Layout: stacked centered on mobile, horizontal flex bar on >= 640px */
+.footer-bar-flex {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+/* Responsive Footer bar at >= 640px */
+@media (min-width: 640px) {
+  .footer-bar-flex {
+    flex-direction: row;
+  }
+}
+
+/* Mobile Layout Adjustments (<= 767px: 360x740, 390x844) */
+@media (max-width: 767px) {
+  .site-header {
+    background-color: rgba(250, 247, 242, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .portfolio-section {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .projects-showcase-grid {
+    gap: 1.5rem;
+  }
+}
+
+/* Tablet Layout Adjustments (768px to 1023px: 768x1024) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .portfolio-section {
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
+  }
+
+  .projects-showcase-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* Laptop & Desktop Layout Adjustments (>= 1024px: 1366x768, 1440x900) */
+@media (min-width: 1024px) {
+  .projects-showcase-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 2rem;
+  }
+}
+
+/* Accessibility: respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -4,8 +4,8 @@ import { experienceData, educationData, certificationsData, activitiesAndStrengt
 
 export default function Experience() {
   return (
-    <section id="experience" className="relative py-28 z-10 bg-white/50 backdrop-blur-xs border-y border-slate-200/60">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+    <section id="experience" className="portfolio-section relative py-20 lg:py-24 z-10 bg-white/60 backdrop-blur-sm border-y border-slate-200/60">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* Section Tag */}
         <div className="flex items-center gap-3 mb-4">
           <span className="font-mono text-xs font-bold text-slate-400">04</span>
@@ -139,7 +139,7 @@ export default function Experience() {
                 {certificationsData.map((cert, idx) => (
                   <div
                     key={idx}
-                    className="bg-white rounded-2xl p-4.5 border border-slate-200/90 shadow-xs flex items-center justify-between gap-3 group hover:border-slate-400 transition-colors"
+                    className="interactive-card bg-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3 group"
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center shrink-0 group-hover:bg-[#0F172A] group-hover:text-white transition-colors">

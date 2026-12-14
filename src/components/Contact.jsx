@@ -17,8 +17,8 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-28 z-10">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+    <section id="contact" className="portfolio-section relative py-20 lg:py-24 z-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* Section Tag */}
         <div className="flex items-center gap-3 mb-4">
           <span className="font-mono text-xs font-bold text-slate-400">05</span>
@@ -73,7 +73,7 @@ export default function Contact() {
                 href={personalInfo.github}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-300 rounded-full text-xs font-semibold text-slate-800 hover:bg-slate-50 transition-all shadow-xs"
+                className="flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-300 rounded-full text-xs font-semibold text-slate-800 hover:bg-slate-50 hover:border-slate-400 transition-all shadow-sm"
               >
                 <Github size={15} />
                 <span>GitHub</span>
@@ -84,7 +84,7 @@ export default function Contact() {
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-300 rounded-full text-xs font-semibold text-slate-800 hover:bg-slate-50 transition-all shadow-xs"
+                className="flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-300 rounded-full text-xs font-semibold text-slate-800 hover:bg-slate-50 hover:border-slate-400 transition-all shadow-sm"
               >
                 <Linkedin size={15} />
                 <span>LinkedIn</span>
@@ -117,44 +117,47 @@ export default function Contact() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  <label htmlFor="contact-name" className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                     Your Name
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Enter your name"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:outline-hidden focus:ring-2 focus:ring-[#0F172A] focus:bg-white transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F172A] focus:bg-white transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  <label htmlFor="contact-email" className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                     Your Email
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="name@company.com"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:outline-hidden focus:ring-2 focus:ring-[#0F172A] focus:bg-white transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F172A] focus:bg-white transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  <label htmlFor="contact-message" className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                     Message
                   </label>
                   <textarea
+                    id="contact-message"
                     required
                     rows={4}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Tell me about your project, idea, or opportunity..."
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:outline-hidden focus:ring-2 focus:ring-[#0F172A] focus:bg-white transition-all resize-none"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F172A] focus:bg-white transition-all resize-none"
                   ></textarea>
                 </div>
 

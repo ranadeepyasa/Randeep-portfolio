@@ -5,7 +5,7 @@ import { personalInfo } from '../data/portfolioData';
 
 export default function About() {
   return (
-    <section id="about" className="relative py-28 z-10">
+    <section id="about" className="portfolio-section relative py-20 lg:py-24 z-10">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         {/* Section Tag */}
         <div className="flex items-center gap-3 mb-8">
@@ -44,7 +44,7 @@ export default function About() {
                 href={personalInfo.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-300 text-slate-800 rounded-full text-xs font-semibold hover:bg-slate-50 transition-all shadow-2xs"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-300 text-slate-800 rounded-full text-xs font-semibold hover:bg-slate-50 transition-all shadow-sm"
               >
                 <Github size={14} />
                 <span>GitHub ↗</span>
@@ -54,7 +54,7 @@ export default function About() {
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-300 text-slate-800 rounded-full text-xs font-semibold hover:bg-slate-50 transition-all shadow-2xs"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-300 text-slate-800 rounded-full text-xs font-semibold hover:bg-slate-50 transition-all shadow-sm"
               >
                 <Linkedin size={14} />
                 <span>LinkedIn ↗</span>
@@ -67,13 +67,13 @@ export default function About() {
 
           {/* Right Column: Quick Facts & Quote */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white/80 backdrop-blur-xs p-6 rounded-3xl border border-slate-200/80 shadow-xs space-y-4">
+            <div className="bg-white/95 backdrop-blur-sm p-6 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
               <p className="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">
                 QUICK FACTS
               </p>
               <div className="grid grid-cols-2 gap-3.5">
                 {personalInfo.quickFacts.map((fact, idx) => (
-                  <div key={idx} className="p-3 bg-slate-50/80 rounded-2xl border border-slate-200/60">
+                  <div key={idx} className="p-3 bg-slate-50/90 rounded-2xl border border-slate-200/70">
                     <span className="block text-[10px] text-slate-400 uppercase font-semibold tracking-wider">{fact.label}</span>
                     <span className="block text-xs sm:text-sm font-bold text-slate-800 mt-0.5">{fact.value}</span>
                   </div>
@@ -81,7 +81,7 @@ export default function About() {
               </div>
             </div>
 
-            <blockquote className="font-serif italic text-base sm:text-lg text-slate-700 leading-relaxed border-l-2 border-slate-400 pl-4 bg-white/40 p-4 rounded-r-2xl">
+            <blockquote className="font-serif italic text-base sm:text-lg text-slate-700 leading-relaxed border-l-2 border-slate-400 pl-4 bg-white/90 p-4 rounded-r-2xl shadow-sm">
               "{personalInfo.quote}"
             </blockquote>
           </div>
