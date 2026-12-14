@@ -22,11 +22,11 @@ export default function About() {
             </h2>
 
             <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-normal">
-              Motivated <strong className="text-slate-900 font-semibold">AI & Machine Learning Engineer</strong> and <strong className="text-slate-900 font-semibold">Full Stack Developer</strong> studying at Woxsen University. Experienced in Python, supervised and unsupervised machine learning algorithms, data analysis, and modern interactive frontend architecture.
+              Pre-final-year <strong className="text-slate-900 font-semibold">B.Tech AI &amp; Machine Learning</strong> student at Woxsen University with production experience in <strong className="text-slate-900 font-semibold">Full-Stack Web Development</strong>, Python, and Machine Learning.
             </p>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              I work across the full engineering spectrum: from data preprocessing, feature engineering, and model training in Python, to architecting clean, responsive user interfaces and building scalable APIs. Driven by curiosity and a commitment to clean code.
+              I have delivered live client platforms using React, Tailwind CSS, Node.js, Express.js, Supabase, and PostgreSQL, alongside end-to-end ML pipelines. Currently seeking internship opportunities in Frontend Development, Full-Stack Development, Software Development Engineering (SDE), LLMs, and Generative AI.
             </p>
 
             {/* Quick Action Buttons */}

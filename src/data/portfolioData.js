@@ -3,7 +3,7 @@ export const personalInfo = {
   shortName: "Ranadeep",
   role: "Artificial Intelligence & Full Stack Developer",
   tagline: "Turning machine learning models and clean code into high-impact digital experiences.",
-  summary: "B.Tech student specializing in Artificial Intelligence & Machine Learning at Woxsen University, with hands-on experience in Python, machine learning, data analysis, and frontend development. Dedicated to building intelligent full-stack applications, working with Large Language Models (LLMs), and turning data into actionable insights.",
+  summary: "Pre-final-year B.Tech student in Artificial Intelligence & Machine Learning at Woxsen University with experience in full-stack web development, Python, and machine learning. Seeking internship opportunities in Frontend Development, Full-Stack Development, Software Development Engineering (SDE), LLMs, and Generative AI.",
   location: "Hyderabad, India",
   email: "ranadeepreddyyasa@gmail.com",
   phone: "+91 90146 85763",
@@ -20,70 +20,75 @@ export const personalInfo = {
     { label: "Based in", value: "Hyderabad, India" },
     { label: "Degree", value: "B.Tech, AI & Machine Learning" },
     { label: "University", value: "Woxsen University" },
-    { label: "Batch", value: "2024 – 2028" },
-    { label: "Focus", value: "Full Stack · AI/ML · LLMs" },
-    { label: "Core Strength", value: "Problem Solving & UI Engineering" },
+    { label: "Batch", value: "2024 – 2028 (Pre-Final Year)" },
+    { label: "Focus", value: "Full Stack · SDE · AI/ML · GenAI" },
+    { label: "Seeking", value: "SDE, Full-Stack & AI Internships" },
   ],
   quote: "From raw neural weights to interactive human-centric experiences."
 };
 
 export const skillsData = [
   {
-    category: "AI & Machine Learning",
-    description: "Core algorithms, model architectures, and data preparation pipelines",
+    category: "Web Development",
+    description: "Modern responsive client interfaces and full-stack web applications",
     skills: [
-      { name: "Machine Learning Fundamentals", level: "Advanced", icon: "Brain" },
+      { name: "React", level: "Advanced", icon: "Component" },
+      { name: "Node.js", level: "Intermediate", icon: "Cpu" },
+      { name: "Express.js", level: "Intermediate", icon: "Zap" },
+      { name: "JavaScript (ES6+)", level: "Advanced", icon: "FileCode" },
+      { name: "HTML5 & Modern CSS3", level: "Advanced", icon: "Layout" },
+      { name: "Tailwind CSS", level: "Advanced", icon: "Palette" },
+      { name: "Responsive Web Design", level: "Advanced", icon: "Smartphone" },
+      { name: "UI Development", level: "Advanced", icon: "Sparkles" },
+      { name: "Three.js & 3D Web", level: "Intermediate", icon: "Box" }
+    ]
+  },
+  {
+    category: "AI / ML & Data",
+    description: "End-to-end machine learning pipelines, deep learning models, and analytics",
+    skills: [
       { name: "Supervised & Unsupervised Learning", level: "Advanced", icon: "Layers" },
+      { name: "Deep Learning Models", level: "Intermediate", icon: "Brain" },
       { name: "Data Preprocessing & Cleaning", level: "Advanced", icon: "Filter" },
-      { name: "Feature Engineering", level: "Intermediate", icon: "Cpu" },
+      { name: "Feature Engineering", level: "Advanced", icon: "Cpu" },
       { name: "Model Training & Evaluation", level: "Advanced", icon: "Activity" },
-      { name: "Foundations of AI & LLMs", level: "Intermediate", icon: "Sparkles" }
-    ]
-  },
-  {
-    category: "Data Science & Analytics",
-    description: "Mathematical computing, numerical analysis, and visualization",
-    skills: [
-      { name: "NumPy", level: "Advanced", icon: "Hash" },
-      { name: "Pandas", level: "Advanced", icon: "Table" },
-      { name: "Matplotlib & Seaborn", level: "Advanced", icon: "BarChart3" },
       { name: "Scikit-learn", level: "Advanced", icon: "GitBranch" },
-      { name: "Statistics & Probability", level: "Intermediate", icon: "PieChart" },
-      { name: "Data Analysis & Visualization", level: "Advanced", icon: "LineChart" }
+      { name: "NumPy & Pandas", level: "Advanced", icon: "Table" },
+      { name: "Matplotlib", level: "Advanced", icon: "BarChart3" },
+      { name: "LLMs & Generative AI", level: "Intermediate", icon: "Sparkles" }
     ]
   },
   {
-    category: "Programming Languages",
-    description: "Strong algorithmic foundations and object-oriented paradigms",
+    category: "Languages",
+    description: "Core programming and database query languages across software and AI",
     skills: [
       { name: "Python", level: "Advanced", icon: "Code2" },
+      { name: "JavaScript", level: "Advanced", icon: "FileCode" },
+      { name: "SQL", level: "Advanced", icon: "Database" },
       { name: "Java", level: "Intermediate", icon: "Coffee" },
-      { name: "C", level: "Intermediate", icon: "Terminal" },
-      { name: "JavaScript", level: "Intermediate", icon: "FileCode" }
+      { name: "C", level: "Intermediate", icon: "Terminal" }
     ]
   },
   {
-    category: "Frontend & Web Design",
-    description: "Modern responsive web applications and interactive UI engineering",
+    category: "Databases",
+    description: "Relational database architecture, backend persistence, and cloud Postgres",
     skills: [
-      { name: "HTML5 & Modern CSS3", level: "Advanced", icon: "Layout" },
-      { name: "JavaScript (ES6+)", level: "Advanced", icon: "Zap" },
-      { name: "UI/UX Development", level: "Advanced", icon: "Palette" },
-      { name: "Web Design & Responsiveness", level: "Advanced", icon: "Smartphone" },
-      { name: "Three.js & 3D Web", level: "Intermediate", icon: "Box" },
-      { name: "Tailwind CSS & Component UI", level: "Advanced", icon: "Component" }
+      { name: "PostgreSQL", level: "Intermediate", icon: "Database" },
+      { name: "Supabase", level: "Intermediate", icon: "HardDrive" },
+      { name: "MySQL (Schema Design, Joins, Queries)", level: "Advanced", icon: "Database" },
+      { name: "DBMS & Normalization", level: "Advanced", icon: "Layers" }
     ]
   },
   {
-    category: "Databases & Core CS",
-    description: "Database management, computational complexity, and system design",
+    category: "Software Engineering & DSA",
+    description: "Algorithmic problem solving, version control, and clean system architecture",
     skills: [
-      { name: "MySQL", level: "Intermediate", icon: "Database" },
-      { name: "Data Structures & Algorithms (DSA)", level: "Advanced", icon: "Network" },
-      { name: "Design & Analysis of Algorithms (DAA)", level: "Advanced", icon: "Workflow" },
-      { name: "Database Management Systems (DBMS)", level: "Intermediate", icon: "HardDrive" },
-      { name: "Object-Oriented Programming (OOP)", level: "Advanced", icon: "Boxes" },
-      { name: "Problem Solving", level: "Advanced", icon: "CheckCircle2" }
+      { name: "Object-Oriented Design", level: "Advanced", icon: "Boxes" },
+      { name: "DSA: Arrays, Strings & Linked Lists", level: "Advanced", icon: "Network" },
+      { name: "DSA: Stacks, Queues, Searching & Sorting", level: "Advanced", icon: "Workflow" },
+      { name: "Version Control (Git, GitHub)", level: "Advanced", icon: "GitBranch" },
+      { name: "Problem Decomposition", level: "Advanced", icon: "CheckCircle2" },
+      { name: "Design & Analysis of Algorithms", level: "Advanced", icon: "Cpu" }
     ]
   }
 ];
@@ -91,14 +96,14 @@ export const skillsData = [
 export const projectsData = [
   {
     id: 1,
-    title: "Route Planning System Using Graph Algorithms",
+    title: "Route Planning System (Graph Algorithms)",
     category: "Algorithms & Graph Theory",
-    summary: "Developed a route planning system using Dijkstra's Algorithm and Breadth-First Search (BFS) to find optimal shortest paths across complex simulated road networks.",
-    technologies: ["Python", "Dijkstra's Algorithm", "BFS", "Graph Theory", "Data Structures"],
+    summary: "Designed and implemented a shortest-path route planner using Dijkstra's Algorithm and BFS on a weighted graph model; analyzed time and space complexity to choose the right algorithm for each scenario.",
+    technologies: ["Python", "Graphs", "Priority Queue", "Dijkstra's Algorithm", "BFS"],
     highlights: [
-      "Implemented weighted graph representations with adjacency lists",
-      "Calculated shortest paths and dynamic obstacle routing",
-      "Benchmarked time complexity between priority queue Dijkstra and BFS"
+      "Modeled weighted road networks using graph adjacency structures and priority queues",
+      "Implemented shortest-path routing with Dijkstra's Algorithm and Breadth-First Search (BFS)",
+      "Analyzed time and space complexity trade-offs to select the optimal algorithm per scenario"
     ],
     github: "https://github.com/ranadeepyasa",
     status: "Completed Academic Project"
@@ -107,12 +112,12 @@ export const projectsData = [
     id: 2,
     title: "Heart Disease Risk Prediction System",
     category: "Machine Learning & Healthcare",
-    summary: "Built an intelligent ML prediction system utilizing clinical biometric data, data preprocessing, feature engineering, and model evaluation techniques to predict cardiovascular disease risk.",
-    technologies: ["Python", "Scikit-learn", "Pandas", "NumPy", "Matplotlib", "Classification"],
+    summary: "Built an end-to-end ML pipeline in Python (Pandas, NumPy, Scikit-learn) covering data cleaning, feature engineering, model training, and evaluation to predict patient cardiovascular risk.",
+    technologies: ["Python", "Scikit-learn", "Pandas", "NumPy", "Matplotlib"],
     highlights: [
-      "Preprocessed patient data with imputation, outlier detection, and standard scaling",
-      "Trained supervised classification algorithms and tuned hyper-parameters",
-      "Achieved high sensitivity and specificity metrics with confusion matrix validation"
+      "Cleaned clinical datasets and engineered predictive features with Pandas & NumPy",
+      "Trained and evaluated supervised classification models with Scikit-learn",
+      "Visualized model performance metrics and feature insights using Matplotlib"
     ],
     github: "https://github.com/ranadeepyasa",
     status: "Completed ML System"
@@ -121,72 +126,86 @@ export const projectsData = [
     id: 3,
     title: "Personalized Music Recommendation System",
     category: "AI & Recommendation Engines",
-    summary: "Built a personalized music recommendation engine using machine learning algorithms and collaborative/content-based filtering to tailor song recommendations to listener preferences.",
-    technologies: ["Python", "Machine Learning", "Pandas", "Scikit-learn", "Cosine Similarity"],
+    summary: "Developed a recommendation engine using machine learning and data analysis to suggest songs based on user preferences and listening patterns.",
+    technologies: ["Python", "Machine Learning", "Pandas", "Scikit-learn", "Data Analysis"],
     highlights: [
-      "Engineered feature vectors based on acoustic properties, genre, and tempo",
-      "Calculated similarity matrices using cosine distance",
-      "Designed dynamic playlist clustering based on user listening patterns"
+      "Analyzed listening history and audio feature profiles to model user preferences",
+      "Calculated similarity matrices to surface personalized track recommendations",
+      "Built dynamic recommendation pipelines tailored to evolving listening patterns"
     ],
     github: "https://github.com/ranadeepyasa",
     status: "Completed AI System"
   },
   {
     id: 4,
-    title: "Student Performance Tracker",
-    category: "Data Management & Analytics",
-    summary: "Created a centralized application for managing and analyzing student academic performance with structured data handling, automated grade computation, and trend visualization.",
-    technologies: ["Python", "Data Structures", "MySQL", "Data Analysis", "Matplotlib"],
+    title: "Online Examination System",
+    category: "Full Stack & Database Systems",
+    summary: "Developed a full-stack exam platform with question management, student interaction, and automated result processing backed by a relational database; designed the schema and queries for questions, users, and results.",
+    technologies: ["HTML5", "CSS3", "JavaScript", "SQL", "Relational Database"],
     highlights: [
-      "Engineered structured schemas for course scores, attendance, and exam marks",
-      "Generated automated student progress reports and statistical distributions",
-      "Provided instructors with actionable insights on student learning trends"
+      "Architected normalized relational database schemas and SQL queries for questions, users, and results",
+      "Built question bank management alongside a responsive student test-taking interface",
+      "Implemented automated exam evaluation and instant result processing"
     ],
     github: "https://github.com/ranadeepyasa",
-    status: "Completed Application"
+    status: "Completed Full-Stack Platform"
   },
   {
     id: 5,
-    title: "Online Examination System",
-    category: "Full Stack & Web Systems",
-    summary: "Developed a comprehensive online examination platform featuring question bank management, timed student test interfaces, automated evaluation, and instantaneous result processing.",
-    technologies: ["HTML5", "CSS3", "JavaScript", "Database Management", "UI Development"],
+    title: "Student Performance Tracker",
+    category: "Data Management & Analytics",
+    summary: "Built an application to record, manage, and analyze student academic data using structured data handling and strict input validation.",
+    technologies: ["Python", "SQL", "MySQL", "Data Handling", "Input Validation"],
     highlights: [
-      "Designed an intuitive test-taking interface with countdown timers",
-      "Engineered question randomization and auto-save mechanisms",
-      "Implemented instant score generation and detailed question breakdowns"
+      "Engineered structured data handling workflows for tracking academic scores and metrics",
+      "Implemented input validation to ensure clean, reliable student academic records",
+      "Generated analytical summaries to track academic trends and student progress"
     ],
     github: "https://github.com/ranadeepyasa",
-    status: "Completed Web Platform"
+    status: "Completed Application"
   }
 ];
 
 export const experienceData = [
   {
-    title: "Frontend Developer",
+    title: "Full-Stack Developer",
+    organization: "Bharathi Vidyalaya Group of Schools",
+    period: "Completed",
+    type: "Full-Stack Client Project",
+    url: "https://www.bharathividyalayagroupofschools.com",
+    displayUrl: "www.bharathividyalayagroupofschools.com",
+    description: "Completed end-to-end development and deployment of the school website using React, Tailwind CSS, Node.js, Express.js, and Supabase PostgreSQL. Built backend APIs, admissions and campus visit forms, and an admin dashboard for managing news, campuses, gallery, and enquiries.",
+    highlights: [
+      "End-to-end development and deployment using React, Tailwind CSS, Node.js, Express.js, and Supabase PostgreSQL",
+      "Built backend REST APIs, admissions and campus visit forms, and full admin dashboard for news, campuses, gallery, and enquiries"
+    ],
+    skills: ["React", "Tailwind CSS", "Node.js", "Express.js", "Supabase", "PostgreSQL"]
+  },
+  {
+    title: "Frontend Developer (Freelance)",
     organization: "C Bhanu's Interiors",
-    period: "Completed Website",
-    type: "Client Project",
+    period: "Completed",
+    type: "Freelance Client Project",
     url: "https://cbhanusinteriors.in",
     displayUrl: "cbhanusinteriors.in",
-    description: "Designed and developed a modern, responsive website with structured sections, custom styling, interactive UI elements, and fast loading performance.",
-    skills: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "UI Engineering"]
+    description: "Designed, developed, and deployed a modern, responsive client website from requirements to launch, working directly with the client to meet their needs. Built structured page layouts and interactive UI components with HTML, CSS, and JavaScript, taking full ownership through live production delivery.",
+    highlights: [
+      "Delivered a modern, responsive client website from requirements to launch in direct collaboration with the client",
+      "Built structured layouts and interactive UI components with HTML, CSS, and JavaScript across all screen sizes"
+    ],
+    skills: ["HTML5", "CSS3", "JavaScript", "Responsive Web Design", "UI Development"]
   },
   {
     title: "Machine Learning Intern",
     organization: "Learn Depth Academy",
-    period: "Completed Internship",
+    period: "Completed",
     type: "Internship",
-    description: "Completed an intensive Machine Learning internship, gaining practical exposure to core machine learning concepts, supervised/unsupervised algorithms, and applied problem-solving on real-world datasets.",
+    description: "Applied core ML concepts to hands-on problems, covering data preprocessing, model building, and evaluation.",
+    highlights: [
+      "Applied supervised and unsupervised Machine Learning concepts to practical datasets",
+      "Handled end-to-end data preprocessing, model training, and performance evaluation"
+    ],
     skills: ["Machine Learning", "Python", "Data Preprocessing", "Model Evaluation"]
-  },
-  {
-    title: "Frontend Developer",
-    organization: "Website Development",
-    period: "Ongoing",
-    type: "Independent Practice",
-    description: "Currently developing modern, responsive websites with clean UI, interactive components, and user-friendly layouts using HTML, CSS, JavaScript, and modern web tools.",
-    skills: ["Modern Web Development", "Interactive UI", "Component Design", "Three.js"]
   }
 ];
 
@@ -197,14 +216,14 @@ export const educationData = [
     institution: "Woxsen University",
     location: "Hyderabad, India",
     period: "2024 – 2028",
-    status: "Currently Pursuing",
+    status: "Pre-Final Year · Currently Pursuing",
     coursework: [
-      "Data Structures & Algorithms",
-      "Design & Analysis of Algorithms",
-      "Database Management Systems",
-      "Foundations of AI",
+      "DBMS",
       "Object-Oriented Programming",
-      "Statistics & Probability"
+      "Statistics & Probability",
+      "Foundations of AI",
+      "Machine Learning",
+      "Data Structures & Algorithms"
     ]
   }
 ];
@@ -217,7 +236,7 @@ export const certificationsData = [
   },
   {
     title: "Data Structures Using Python",
-    issuer: "Academic & Professional Certification",
+    issuer: "Python & Algorithmic Foundations",
     badge: "DSA Specialization"
   },
   {
@@ -231,3 +250,17 @@ export const certificationsData = [
     badge: "Architecture"
   }
 ];
+
+export const activitiesAndStrengthsData = {
+  activities: [
+    "Participated in hackathons and technical workshops, building solutions under time pressure and collaborating in teams."
+  ],
+  strengths: [
+    "Problem Solving",
+    "Analytical Thinking",
+    "Customer Focus",
+    "Ownership",
+    "Team Collaboration",
+    "Adaptability"
+  ]
+};

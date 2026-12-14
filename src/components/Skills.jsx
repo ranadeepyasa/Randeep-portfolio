@@ -1,6 +1,60 @@
 import React, { useState } from 'react';
-import { Brain, Layers, Cpu, Code2, Layout, Database, Sparkles, CheckCircle2 } from 'lucide-react';
+import {
+  Activity,
+  BarChart3,
+  Box,
+  Boxes,
+  Brain,
+  CheckCircle2,
+  Code2,
+  Coffee,
+  Component,
+  Cpu,
+  Database,
+  FileCode,
+  Filter,
+  GitBranch,
+  HardDrive,
+  Layers,
+  Layout,
+  Network,
+  Palette,
+  Smartphone,
+  Sparkles,
+  Table,
+  Terminal,
+  Workflow,
+  Zap,
+} from 'lucide-react';
 import { skillsData } from '../data/portfolioData';
+
+const ICON_MAP = {
+  Activity,
+  BarChart3,
+  Box,
+  Boxes,
+  Brain,
+  CheckCircle2,
+  Code2,
+  Coffee,
+  Component,
+  Cpu,
+  Database,
+  FileCode,
+  Filter,
+  GitBranch,
+  HardDrive,
+  Layers,
+  Layout,
+  Network,
+  Palette,
+  Smartphone,
+  Sparkles,
+  Table,
+  Terminal,
+  Workflow,
+  Zap,
+};
 
 export default function Skills() {
   const [activeCategory, setActiveCategory] = useState(0);
@@ -26,7 +80,7 @@ export default function Skills() {
           </div>
 
           {/* Category Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none">
+          <div className="flex flex-wrap items-center gap-1.5 md:justify-end">
             {skillsData.map((cat, idx) => (
               <button
                 key={idx}
@@ -56,13 +110,15 @@ export default function Skills() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {skillsData[activeCategory].skills.map((skill, sIdx) => (
+            {skillsData[activeCategory].skills.map((skill, sIdx) => {
+              const SkillIcon = ICON_MAP[skill.icon] || CheckCircle2;
+              return (
               <div
                 key={sIdx}
                 className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 group flex items-start gap-4"
               >
                 <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center group-hover:bg-[#0F172A] group-hover:text-white transition-colors shrink-0">
-                  <CheckCircle2 size={18} />
+                  <SkillIcon size={18} />
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between gap-2">
@@ -81,7 +137,8 @@ export default function Skills() {
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
@@ -101,7 +158,7 @@ export default function Skills() {
                 {cat.category}
               </h5>
               <div className="flex flex-wrap gap-1.5">
-                {cat.skills.slice(0, 3).map((s, sIdx) => (
+                {cat.skills.slice(0, 4).map((s, sIdx) => (
                   <span
                     key={sIdx}
                     className="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium"
@@ -109,9 +166,9 @@ export default function Skills() {
                     {s.name}
                   </span>
                 ))}
-                {cat.skills.length > 3 && (
+                {cat.skills.length > 4 && (
                   <span className="text-[10px] px-1.5 py-0.5 text-slate-400 font-mono">
-                    +{cat.skills.length - 3} more
+                    +{cat.skills.length - 4} more
                   </span>
                 )}
               </div>

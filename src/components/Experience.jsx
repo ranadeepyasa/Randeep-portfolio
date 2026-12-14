@@ -1,6 +1,6 @@
 import React from 'react';
-import { Briefcase, GraduationCap, Award, ExternalLink, Calendar, MapPin, CheckCircle } from 'lucide-react';
-import { experienceData, educationData, certificationsData } from '../data/portfolioData';
+import { Briefcase, GraduationCap, Award, ExternalLink, Calendar, MapPin, CheckCircle, Trophy } from 'lucide-react';
+import { experienceData, educationData, certificationsData, activitiesAndStrengthsData } from '../data/portfolioData';
 
 export default function Experience() {
   return (
@@ -85,9 +85,20 @@ export default function Experience() {
                     <h4 className="text-lg font-bold text-slate-900">{exp.title}</h4>
                     <p className="text-xs font-semibold text-slate-600 mb-3">{exp.organization}</p>
 
-                    <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                    <p className="text-sm text-slate-600 leading-relaxed mb-3">
                       {exp.description}
                     </p>
+
+                    {exp.highlights && exp.highlights.length > 0 && (
+                      <ul className="space-y-1.5 mb-4">
+                        {exp.highlights.map((item, hIdx) => (
+                          <li key={hIdx} className="flex items-start gap-2 text-xs text-slate-600 leading-relaxed">
+                            <CheckCircle size={13} className="text-emerald-600 shrink-0 mt-0.5" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
                     {exp.url && (
                       <div className="mb-4">
@@ -147,29 +158,35 @@ export default function Experience() {
               </div>
             </div>
 
-            {/* Core Engineering Strengths */}
-            <div className="bg-[#0F172A] text-white rounded-3xl p-7 shadow-lg">
-              <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-amber-400 mb-2">
-                Core Competencies & Strengths
-              </h4>
-              <p className="text-sm text-slate-300 mb-6 leading-relaxed">
-                Foundational attributes driving disciplined development, analytical clarity, and cross-functional execution:
-              </p>
+            {/* Activities & Core Strengths */}
+            <div className="bg-[#0F172A] text-white rounded-3xl p-7 shadow-lg space-y-6">
+              <div>
+                <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-amber-400 mb-2 flex items-center gap-2">
+                  <Trophy size={14} />
+                  <span>Activities &amp; Hackathons</span>
+                </h4>
+                <div className="space-y-2">
+                  {activitiesAndStrengthsData.activities.map((activity, aIdx) => (
+                    <p key={aIdx} className="text-sm text-slate-300 leading-relaxed">
+                      {activity}
+                    </p>
+                  ))}
+                </div>
+              </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                {[
-                  "Problem Solving",
-                  "Analytical Thinking",
-                  "UI Development",
-                  "Team Collaboration",
-                  "Adaptability",
-                  "Continuous Learning"
-                ].map((strength, sIdx) => (
-                  <div key={sIdx} className="flex items-center gap-2 text-xs font-semibold text-slate-200">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                    <span>{strength}</span>
-                  </div>
-                ))}
+              <div className="pt-5 border-t border-slate-800">
+                <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-amber-400 mb-4">
+                  Core Strengths
+                </h4>
+
+                <div className="grid grid-cols-2 gap-3">
+                  {activitiesAndStrengthsData.strengths.map((strength, sIdx) => (
+                    <div key={sIdx} className="flex items-center gap-2 text-xs font-semibold text-slate-200">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                      <span>{strength}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

@@ -51,3 +51,6 @@ real_eye_region_hd.png
 sweep_comparison.png
 warp_blink_test.png
 clean_head_alpha.png
+
+# Vercel
+.vercel

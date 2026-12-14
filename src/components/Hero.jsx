@@ -19,7 +19,7 @@ export default function Hero() {
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200/80 shadow-xs backdrop-blur-xs w-fit">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span className="text-xs font-semibold text-slate-700 tracking-wide">
-              B.Tech AI & ML · Woxsen University
+              Pre-Final Year · B.Tech AI & ML · Open to Internships
             </span>
           </div>
 
@@ -36,7 +36,7 @@ export default function Hero() {
 
           {/* Tagline / Summary */}
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-            Specializing in Artificial Intelligence, Machine Learning pipelines, and modern full-stack web applications. Turning complex mathematical models and raw data into seamless, human-centric software.
+            Pre-final-year B.Tech AI &amp; ML student building production full-stack web apps with React, Node.js, Express.js &amp; PostgreSQL alongside Python ML pipelines. Seeking internships in Frontend, Full-Stack, SDE, LLMs &amp; Generative AI.
           </p>
 
           {/* Location & Institution Tags */}
