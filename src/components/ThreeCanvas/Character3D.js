@@ -26,6 +26,14 @@ export function createCharacter(textureUrl = '/ranadeep_character_cutout.png') {
   canvas.height = canvasHeight;
   const ctx = canvas.getContext('2d', { willReadFrequently: false });
 
+  // 2. SINGLE THREE.JS 4K CANVAS TEXTURE (created before image load callbacks run)
+  const canvasTexture = new THREE.CanvasTexture(canvas);
+  canvasTexture.colorSpace = THREE.SRGBColorSpace;
+  canvasTexture.generateMipmaps = true;
+  canvasTexture.minFilter = THREE.LinearMipmapLinearFilter;
+  canvasTexture.magFilter = THREE.LinearFilter;
+  canvasTexture.anisotropy = 16;
+
   // Load base character photo and facial overlays
   let baseLoaded = false;
   const baseImg = new Image();
@@ -35,8 +43,9 @@ export function createCharacter(textureUrl = '/ranadeep_character_cutout.png') {
     redrawCanvas(0);
   };
   baseImg.src = textureUrl;
-  if (baseImg.complete) {
+  if (baseImg.complete && baseImg.naturalWidth > 0) {
     baseLoaded = true;
+    redrawCanvas(0);
   }
 
   let blinkLoaded = false;
@@ -90,14 +99,6 @@ export function createCharacter(textureUrl = '/ranadeep_character_cutout.png') {
     ctx.globalAlpha = 1.0;
     canvasTexture.needsUpdate = true;
   }
-
-  // 2. SINGLE THREE.JS 4K CANVAS TEXTURE & BODY MESH
-  const canvasTexture = new THREE.CanvasTexture(canvas);
-  canvasTexture.colorSpace = THREE.SRGBColorSpace;
-  canvasTexture.generateMipmaps = true;
-  canvasTexture.minFilter = THREE.LinearMipmapLinearFilter;
-  canvasTexture.magFilter = THREE.LinearFilter;
-  canvasTexture.anisotropy = 16;
 
   // 16:9 plane geometry matching the 1024x576 source aspect ratio
   const planeWidth = 3.8;

@@ -3,13 +3,25 @@ import * as THREE from 'three';
 import { createCharacter } from './Character3D';
 import { audioManager } from '../../services/audioManager';
 
-export default function ThreeScene({ isCinematic = false, onIntroComplete }) {
+export default function ThreeScene({ isCinematic = false, onIntroComplete, theme = 'light' }) {
   const mountRef = useRef(null);
+  const sceneRef = useRef(null);
   const isCinematicRef = useRef(isCinematic);
 
   useEffect(() => {
     isCinematicRef.current = isCinematic;
   }, [isCinematic]);
+
+  // Synchronize Three.js scene background and fog color with active light/dark theme
+  useEffect(() => {
+    const scene = sceneRef.current;
+    if (!scene) return;
+    const targetHex = theme === 'dark' ? 0x0B1120 : 0xFAF7F2;
+    scene.background = new THREE.Color(targetHex);
+    if (scene.fog) {
+      scene.fog.color.setHex(targetHex);
+    }
+  }, [theme]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -17,9 +29,10 @@ export default function ThreeScene({ isCinematic = false, onIntroComplete }) {
 
     // 1. SCENE & FOG
     const scene = new THREE.Scene();
-    const creamBgColor = new THREE.Color(0xFAF7F2);
-    scene.background = creamBgColor;
-    scene.fog = new THREE.Fog(0xFAF7F2, 8, 18);
+    const initialBgHex = theme === 'dark' ? 0x0B1120 : 0xFAF7F2;
+    scene.background = new THREE.Color(initialBgHex);
+    scene.fog = new THREE.Fog(initialBgHex, 8, 18);
+    sceneRef.current = scene;
 
     // 2. CAMERA
     const width = container.clientWidth;
@@ -142,10 +155,10 @@ export default function ThreeScene({ isCinematic = false, onIntroComplete }) {
           targetScale = 0.92;
           targetCamY = 0.4;
           targetCamZ = 4.4;
-          const mobileExitStart = window.innerHeight * 0.08;
+          const mobileExitStart = 20;
           if (currentScrollY > mobileExitStart) {
             const scrollPast = currentScrollY - mobileExitStart;
-            targetCharY = -0.45 + (scrollPast / (window.innerHeight * 0.42)) * 4.2;
+            targetCharY = -0.45 + (scrollPast / (window.innerHeight * 0.28)) * 4.5;
           } else {
             targetCharY = -0.45;
           }

@@ -12,8 +12,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Synchronize saved theme before React mounts to prevent light/dark flash on reload -->
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('portfolio_theme');
+          if (savedTheme === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#FAF7F2] text-[#0F172A] selection:bg-[#0F172A] selection:text-white antialiased overflow-x-hidden">
+  <body class="bg-[#FAF7F2] dark:bg-[#0B1120] text-[#0F172A] dark:text-slate-100 selection:bg-[#0F172A] selection:text-white dark:selection:bg-amber-400 dark:selection:text-slate-950 antialiased overflow-x-hidden transition-colors duration-300">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

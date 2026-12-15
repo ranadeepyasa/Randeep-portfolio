@@ -35,7 +35,7 @@ export default function VoiceController({ compact = false }) {
 
   if (compact) {
     return (
-      <div className="flex items-center gap-1.5 sm:gap-2 bg-[#0F172A] text-white px-2.5 sm:px-3 py-1.5 rounded-full shadow-lg border border-slate-700/50 backdrop-blur-md shrink-0 whitespace-nowrap">
+      <div className="flex items-center gap-1.5 sm:gap-2 bg-[#0F172A] dark:bg-slate-800 text-white px-2.5 sm:px-3 py-1.5 rounded-full shadow-lg border border-slate-700/50 dark:border-slate-600 backdrop-blur-md shrink-0 whitespace-nowrap">
         <button
           type="button"
           onClick={handleToggle}

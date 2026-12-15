@@ -46,6 +46,7 @@ textarea,
     transform var(--transition-fast);
 }
 
+/* Accessibility Focus Outlines */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -53,6 +54,34 @@ textarea:focus-visible,
 [role="button"]:focus-visible {
   outline: 2px solid var(--portfolio-navy);
   outline-offset: 3px;
+}
+
+html.dark a:focus-visible,
+html.dark button:focus-visible,
+html.dark input:focus-visible,
+html.dark textarea:focus-visible,
+html.dark [role="button"]:focus-visible {
+  outline: 2px solid var(--portfolio-accent-amber);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Dark Theme Overrides (synced with html.dark via localStorage)
+   -------------------------------------------------------------------------- */
+html.dark {
+  --portfolio-bg: #0B1120;
+  --portfolio-surface: #111827;
+  --portfolio-surface-soft: #1E293B;
+  --portfolio-navy: #F8FAFC;
+  --portfolio-navy-hover: #E2E8F0;
+  --portfolio-slate: #CBD5E1;
+  --portfolio-muted: #94A3B8;
+  --portfolio-border: #1E293B;
+}
+
+html.dark body {
+  background-color: var(--portfolio-bg);
+  color: var(--portfolio-navy);
 }
 
 /* --------------------------------------------------------------------------
@@ -68,6 +97,12 @@ textarea:focus-visible,
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(203, 213, 225, 0.75);
   box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+html.dark .site-header--scrolled {
+  background-color: rgba(11, 17, 32, 0.96);
+  border-bottom: 1px solid rgba(51, 65, 85, 0.75);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
 
 /* --------------------------------------------------------------------------
@@ -86,6 +121,15 @@ textarea:focus-visible,
   transform: translateY(-2px);
   box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.10);
   border-color: rgba(148, 163, 184, 0.75);
+}
+
+html.dark .interactive-card {
+  border-color: rgba(51, 65, 85, 0.85);
+}
+
+html.dark .interactive-card:hover {
+  box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.45);
+  border-color: rgba(251, 191, 36, 0.45);
 }
 
 .project-selector-card {
@@ -134,9 +178,13 @@ textarea:focus-visible,
 /* Mobile Layout Adjustments (<= 767px: 360x740, 390x844) */
 @media (max-width: 767px) {
   .site-header {
-    background-color: rgba(250, 247, 242, 0.94);
+    background-color: rgba(250, 247, 242, 0.98);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+  }
+
+  html.dark .site-header {
+    background-color: rgba(11, 17, 32, 0.98);
   }
 
   .portfolio-section {
